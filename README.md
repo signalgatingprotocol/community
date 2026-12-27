@@ -1,32 +1,30 @@
 # Signal Gating Protocol community
 
-Public governance and RFCs for typed, gated, observable signal flow in
-multi-agent systems.
+How the Signal Gating Protocol is run, and how to propose a change to it.
 
-## Current model
+Signal Gating sits between your agents. Gates decide which messages each agent sees. Every decision is recorded.
 
-| Primitive | Responsibility |
+## The four parts
+
+| Part | What it does |
 | --- | --- |
-| **Signal** | Typed, immutable event with identity, lineage, priority, and metadata. |
-| **Gate** | Composable policy that admits, drops, transforms, or controls signal flow. |
-| **Agent** | Asynchronous signal processor with typed handlers and lifecycle. |
-| **Mesh** | Directed agent topology with gated edges and coordination patterns. |
+| [Signal](https://signalgatingprotocol.github.io/guides/signals/) | A message with a type. It cannot be changed once made. |
+| [Gate](https://signalgatingprotocol.github.io/guides/gates/) | Passes a signal, changes it or drops it. |
+| [Agent](https://signalgatingprotocol.github.io/guides/agents/) | Receives signals and acts on them. |
+| [Mesh](https://signalgatingprotocol.github.io/guides/mesh/) | Connects agents and carries signals between them. |
 
-The [Python SDK](https://github.com/signalgatingprotocol/python-sdk) is the
-reference implementation.
+The [Python SDK](https://github.com/signalgatingprotocol/python-sdk) is the reference implementation.
 
-## Maturity
+## What works today
 
-| Surface | Status |
+| Part of the protocol | Status |
 | --- | --- |
-| Signal, Gate, Agent, and Mesh runtime | Implemented in the alpha Python SDK |
-| JSON signal wire envelope and trajectory receipts | Implemented in the alpha Python SDK |
-| Cross-runtime interoperability and conformance suite | Draft |
-| GatePlan and default-deny control plane | Design stage |
+| Signals, gates, agents and meshes | In the Python SDK, early release |
+| Saving signals and run records as JSON | In the Python SDK, early release |
+| Tool policy that denies by default | In the Python SDK, early release |
+| Working across languages, with shared tests | Draft |
 
-Design-stage concepts are proposals, not current protocol requirements. They
-become part of SGP only through the RFC, specification, conformance, and release
-process described in this repository.
+A draft is a proposal, not a requirement. It becomes part of the protocol only through the RFC, specification, conformance and release process described here.
 
 ## Start here
 
